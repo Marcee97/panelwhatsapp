@@ -50,7 +50,7 @@ function textoDeError(err) {
 }
 
 export const ItemConversacion = () => {
-  const { conversaciones, chatSeleccionado, mensajes, enviarMensaje, enviarMedia } =
+  const { conversaciones,setChatSeleccionado, chatSeleccionado, mensajes, enviarMensaje, enviarMedia } =
     useContext(Contexto);
 
   const mensajesRef = useRef(null);
@@ -143,7 +143,15 @@ export const ItemConversacion = () => {
   return (
     <section className="chat-window">
       <header className="chat-header">
-        <h2>{chatSeleccionado?.numero}</h2>
+        <button
+    type="button"
+    className="chat-back"
+    onClick={() => setChatSeleccionado(null)}
+    title="Volver"
+  >
+    ←
+  </button>
+  <h2>{chatSeleccionado?.numero}</h2>
       </header>
 
       <div className="chat-messages" ref={mensajesRef}>

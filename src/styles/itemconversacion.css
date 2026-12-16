@@ -303,3 +303,184 @@
     background: #00a884;
     transition: width 0.2s;
 }
+/* Botón de volver: oculto en PC */
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-back {
+    display: none;
+    border: none;
+    background: transparent;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #54656f;
+}
+
+/* Evita que la barra del navegador del celu tape el chat */
+.chat-layout {
+    height: 100vh;
+    height: 100dvh;
+}
+
+.chat-input input[type="text"] {
+    min-width: 0;
+}
+/* ---------- Reglas generales ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.conversation-item {
+    min-width: 0;
+}
+
+.conversation-number {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conversation-avatar,
+.ia-switch {
+    flex-shrink: 0;
+}
+
+/* ---------- Switch de IA ---------- */
+.ia-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.ia-switch input {
+    display: none;
+}
+
+.ia-switch-slider {
+    position: relative;
+    width: 34px;
+    height: 18px;
+    border-radius: 9px;
+    background: #b6c2c8;
+    transition: background 0.2s;
+}
+
+.ia-switch-slider::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s;
+}
+
+.ia-switch input:checked + .ia-switch-slider {
+    background: #00a884;
+}
+
+.ia-switch input:checked + .ia-switch-slider::after {
+    transform: translateX(16px);
+}
+
+.ia-switch-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #54656f;
+}
+
+/* ---------- Celular ---------- */
+@keyframes chat-entrar {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+}
+
+@media (max-width: 768px) {
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .chat-layout {
+        display: block;
+        height: auto;
+    }
+
+    /* La lista ocupa toda la pantalla */
+    .conversation-list {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100dvh;
+        border-right: none;
+    }
+
+    /* El chat se monta encima, también a pantalla completa */
+    .chat-window {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        width: 100%;
+        height: 100dvh;
+        animation: chat-entrar 0.2s ease-out;
+    }
+
+    /* Sin chat abierto, no se muestra el cartel vacío */
+    .chat-window.chat-window-empty {
+        display: none;
+    }
+
+    .chat-back {
+        display: block;
+    }
+
+    .conversation-item {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .chat-messages {
+        padding: 12px;
+    }
+
+    .message {
+        max-width: 85%;
+    }
+
+    .chat-input {
+        gap: 4px;
+        padding: 8px;
+    }
+
+    .chat-input input[type="text"] {
+        font-size: 16px;
+        padding: 10px 12px;
+    }
+
+    .chat-input button[type="submit"] {
+        padding: 0 12px;
+    }
+
+    .chat-preview {
+        padding: 8px 12px;
+    }
+
+    .chat-preview img,
+    .chat-preview video {
+        max-width: 110px;
+        max-height: 90px;
+    }
+}

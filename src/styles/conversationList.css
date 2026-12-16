@@ -70,3 +70,42 @@
     font-size: 0.95rem;
     color: #111b21;
 }
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.conversation-item {
+    min-width: 0;
+}
+
+.conversation-number {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conversation-avatar,
+.ia-switch {
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .conversation-item {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .conversation-avatar {
+        width: 38px;
+        height: 38px;
+    }
+
+    .conversation-number {
+        font-size: 0.9rem;
+    }
+}
