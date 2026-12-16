@@ -1,0 +1,18 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.contenedor-principal {
+    display: flex;
+    height: 100vh;
+}
+
+.panel-conversaciones {
+    width: 35%;
+}
+
+.panel-chat {
+    flex: 1;
+}

@@ -1,0 +1,305 @@
+/* ---------- Layout general ---------- */
+.chat-layout {
+    display: flex;
+    height: 100vh;
+}
+
+.chat-layout .chat-window {
+    flex: 1;
+}
+
+/* ---------- Ventana del chat ---------- */
+.chat-window {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #efeae2;
+}
+
+.chat-window-empty {
+    align-items: center;
+    justify-content: center;
+    color: #667781;
+}
+
+/* Header */
+.chat-header {
+    padding: 12px 16px;
+    background: #f0f2f5;
+    border-bottom: 1px solid #d1d7db;
+}
+
+.chat-header h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111b21;
+}
+
+/* Lista de mensajes */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 24px;
+}
+
+/* Separador de día */
+.chat-day {
+    align-self: center;
+    margin: 10px 0;
+}
+
+.chat-day span {
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: #ffffffd9;
+    box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.1);
+    font-size: 0.75rem;
+    color: #54656f;
+}
+
+/* ---------- Burbujas ---------- */
+.message {
+    max-width: 65%;
+    padding: 6px 10px 4px;
+    border-radius: 8px;
+    box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13);
+    overflow-wrap: anywhere;
+}
+
+/* Cliente: izquierda, blanco */
+.message-cliente {
+    align-self: flex-start;
+    background: #ffffff;
+    border-top-left-radius: 0;
+}
+
+/* Empleado: derecha, verde WhatsApp */
+.message-empleado {
+    align-self: flex-end;
+    background: #d9fdd3;
+    border-top-right-radius: 0;
+}
+
+/* IA: derecha, azul clarito */
+.message-ia {
+    align-self: flex-end;
+    background: #dbeafe;
+    border-top-right-radius: 0;
+}
+
+.message-sender {
+    margin: 0 0 2px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.message-cliente .message-sender { color: #6b7280; }
+.message-empleado .message-sender { color: #128c7e; }
+.message-ia .message-sender { color: #2563eb; }
+
+.message-content {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.35;
+    color: #111b21;
+    white-space: pre-wrap;
+}
+
+.message-time {
+    display: block;
+    text-align: right;
+    margin-top: 2px;
+    font-size: 0.68rem;
+    color: #667781;
+}
+
+/* ---------- Lista de conversaciones (si la usás) ---------- */
+.conversation-list {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 320px;
+    background: #ffffff;
+    border-right: 1px solid #d1d7db;
+}
+
+.conversation-list-header {
+    padding: 14px 16px;
+    background: #f0f2f5;
+    border-bottom: 1px solid #d1d7db;
+}
+
+.conversation-list-header h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111b21;
+}
+
+.conversation-list-items {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.conversation-list-empty {
+    padding: 16px;
+    color: #667781;
+    font-size: 0.9rem;
+}
+
+.conversation-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-bottom: 1px solid #f0f2f5;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.conversation-item:hover {
+    background: #f5f6f6;
+}
+
+.conversation-item-active,
+.conversation-item-active:hover {
+    background: #e9edef;
+}
+
+.conversation-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #dfe5e7;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.conversation-number {
+    font-size: 0.95rem;
+    color: #111b21;
+}
+
+/* ---------- Caja de escribir (para cuando la sumemos) ---------- */
+.chat-input {
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #f0f2f5;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.chat-input button {
+    padding: 0 18px;
+    border: none;
+    border-radius: 20px;
+    background: #00a884;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.chat-input button:disabled {
+    background: #b6c2c8;
+    cursor: not-allowed;
+}
+.chat-error {
+    margin: 0;
+    padding: 8px 16px;
+    background: #fde8e8;
+    color: #b42318;
+    font-size: 0.82rem;
+}
+
+.message-media {
+    display: block;
+    width: 280px;
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.chat-input .chat-attach {
+    padding: 0 6px;
+    background: transparent;
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.chat-input .chat-attach:disabled {
+    background: transparent;
+    opacity: 0.4;
+}
+
+.chat-preview {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: #e9edef;
+    border-top: 1px solid #d1d7db;
+}
+
+.chat-preview img,
+.chat-preview video {
+    max-height: 120px;
+    max-width: 160px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.chat-preview-cancel {
+    margin-left: auto;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: #54656f;
+    color: #fff;
+    cursor: pointer;
+}
+
+.chat-progress-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #54656f;
+}
+
+.chat-progress {
+    height: 6px;
+    border-radius: 3px;
+    background: #cfd8dc;
+    overflow: hidden;
+}
+
+.chat-progress div {
+    height: 100%;
+    background: #00a884;
+    transition: width 0.2s;
+}
