@@ -6,6 +6,7 @@ import {
   obtenerMensajesConversacion,
   enviarMensajeConversacion,
   cambiarIAConversacion,
+  enviarMediaConversacion,
 } from "../services/conversationService.js";
 export const Contexto = createContext();
 
