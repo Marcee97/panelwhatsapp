@@ -1,6 +1,6 @@
 import { subirArchivo } from "../services/CloudinaryService.js";
 
-import { createContext, useState, useEffect } from "react";
+import { createContext, useState, useEffect, useRef } from "react";
 import {
   obtenerConversaciones,
   obtenerMensajesConversacion,
@@ -8,7 +8,45 @@ import {
   cambiarIAConversacion,
   enviarMediaConversacion,
 } from "../services/conversationService.js";
+import { io } from "socket.io-client";
+import { API_URL } from "../services/api.js";
 export const Contexto = createContext();
+
+// siempre apunta al chat abierto, para que el socket no use un valor viejo
+const chatIdRef = useRef(null);
+
+useEffect(() => {
+  chatIdRef.current = chatSeleccionado?.conversacion_id ?? null;
+}, [chatSeleccionado]);
+
+useEffect(() => {
+  const socket = io(API_URL);
+
+  const refrescar = (datos) => {
+    cargarConversaciones();
+
+    const abierto = chatIdRef.current;
+    if (abierto && (!datos?.conversacionId || datos.conversacionId === abierto)) {
+      cargarMensajes(abierto);
+    }
+  };
+
+  socket.on("panel:actualizar", refrescar);
+
+  // al conectar y al reconectar: ponerse al día con lo que se perdió
+  socket.on("connect", () => refrescar());
+
+  // al volver a la pestaña (celu desbloqueado, cambio de app)
+  const alVolver = () => {
+    if (document.visibilityState === "visible") refrescar();
+  };
+  document.addEventListener("visibilitychange", alVolver);
+
+  return () => {
+    document.removeEventListener("visibilitychange", alVolver);
+    socket.disconnect();
+  };
+}, []);
 
 export const ContextoProvider = ({ children }) => {
   const [conversaciones, setConversaciones] = useState([]);
