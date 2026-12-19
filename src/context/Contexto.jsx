@@ -1,5 +1,6 @@
 import { subirArchivo } from "../services/CloudinaryService.js";
-
+import { io } from "socket.io-client";
+import { API_URL } from "../services/api.js";
 import { createContext, useState, useEffect, useRef } from "react";
 import {
   obtenerConversaciones,
@@ -8,10 +9,39 @@ import {
   cambiarIAConversacion,
   enviarMediaConversacion,
 } from "../services/conversationService.js";
-import { io } from "socket.io-client";
-import { API_URL } from "../services/api.js";
+
 export const Contexto = createContext();
 
+
+
+export const ContextoProvider = ({ children }) => {
+  const [conversaciones, setConversaciones] = useState([]);
+  const [chatSeleccionado, setChatSeleccionado] = useState(null);
+  const [mensajes, setMensajes] = useState([]);
+
+  const cargarConversaciones = async () => {
+    try {
+      const data = await obtenerConversaciones();
+      setConversaciones(data.conversaciones);
+    } catch (error) {
+      console.error("Error al cargar conversaciones:", error);
+    }
+  };
+
+  const cargarMensajes = async (conversacion_id) => {
+    try {
+      const data = await obtenerMensajesConversacion(conversacion_id);
+  console.log("Mensajes cargados:", data.mensajes);
+      setMensajes(data.mensajes);
+
+    } catch (error) {
+      console.error("Error al cargar mensajes de la conversación:", error);
+    }
+  };
+
+  useEffect(() => {
+    cargarConversaciones();
+  }, []);
 // siempre apunta al chat abierto, para que el socket no use un valor viejo
 const chatIdRef = useRef(null);
 
@@ -47,36 +77,6 @@ useEffect(() => {
     socket.disconnect();
   };
 }, []);
-
-export const ContextoProvider = ({ children }) => {
-  const [conversaciones, setConversaciones] = useState([]);
-  const [chatSeleccionado, setChatSeleccionado] = useState(null);
-  const [mensajes, setMensajes] = useState([]);
-
-  const cargarConversaciones = async () => {
-    try {
-      const data = await obtenerConversaciones();
-      setConversaciones(data.conversaciones);
-    } catch (error) {
-      console.error("Error al cargar conversaciones:", error);
-    }
-  };
-
-  const cargarMensajes = async (conversacion_id) => {
-    try {
-      const data = await obtenerMensajesConversacion(conversacion_id);
-  console.log("Mensajes cargados:", data.mensajes);
-      setMensajes(data.mensajes);
-
-    } catch (error) {
-      console.error("Error al cargar mensajes de la conversación:", error);
-    }
-  };
-
-  useEffect(() => {
-    cargarConversaciones();
-  }, []);
-
 const enviarMensaje = async (contenido) => {
   if (!chatSeleccionado) return;
 
