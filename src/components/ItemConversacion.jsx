@@ -50,8 +50,15 @@ function textoDeError(err) {
 }
 
 export const ItemConversacion = () => {
-  const { conversaciones,setChatSeleccionado,marcarAtendida, chatSeleccionado, mensajes, enviarMensaje, enviarMedia } =
-    useContext(Contexto);
+  const {
+    conversaciones,
+    setChatSeleccionado,
+    marcarAtendida,
+    chatSeleccionado,
+    mensajes,
+    enviarMensaje,
+    enviarMedia,
+  } = useContext(Contexto);
 
   const mensajesRef = useRef(null);
   const fotoRef = useRef(null);
@@ -66,8 +73,8 @@ export const ItemConversacion = () => {
   const [enviando, setEnviando] = useState(false);
 
   const conversacionActual = conversaciones.find(
-  (c) => c.conversacion_id === chatSeleccionado?.conversacion_id,
-);
+    (c) => c.conversacion_id === chatSeleccionado?.conversacion_id,
+  );
   useEffect(() => {
     const contenedor = mensajesRef.current;
     if (contenedor) {
@@ -130,7 +137,11 @@ export const ItemConversacion = () => {
       await enviarMensaje(texto);
       setTexto("");
     } catch (err) {
-      console.error("Error al enviar:", err.response?.status, err.response?.data ?? err);
+      console.error(
+        "Error al enviar:",
+        err.response?.status,
+        err.response?.data ?? err,
+      );
       setError(textoDeError(err));
     }
   };
@@ -147,29 +158,30 @@ export const ItemConversacion = () => {
     <section className="chat-window">
       <header className="chat-header">
         <button
-    type="button"
-    className="chat-back"
-    onClick={() => setChatSeleccionado(null)}
-    title="Volver"
-  >
-    ←
-  </button>
-  <h2>{chatSeleccionado?.numero}</h2>
+          type="button"
+          className="chat-back"
+          onClick={() => setChatSeleccionado(null)}
+          title="Volver"
+        >
+          ←
+        </button>
+        <h2>{chatSeleccionado?.numero}</h2>
       </header>
-{conversacionActual?.requiere_atencion && (
-  <div className="chat-alert">
-    <span>
-      ⚠ El cliente envió {MOTIVO_TEXTO[conversacionActual.motivo_atencion] ?? "un archivo"}.
-      La IA está pausada.
-    </span>
-    <button
-      type="button"
-      onClick={() => marcarAtendida(chatSeleccionado.conversacion_id)}
-    >
-      Marcar como atendido
-    </button>
-  </div>
-)}
+      {conversacionActual?.requiere_atencion && (
+        <div className="chat-alert">
+          <span>
+            ⚠ El cliente envió{" "}
+            {MOTIVO_TEXTO[conversacionActual.motivo_atencion] ?? "un archivo"}.
+            La IA está pausada.
+          </span>
+          <button
+            type="button"
+            onClick={() => marcarAtendida(chatSeleccionado.conversacion_id)}
+          >
+            Marcar como atendido
+          </button>
+        </div>
+      )}
       <div className="chat-messages" ref={mensajesRef}>
         {mensajes.map((mensaje, i) => {
           const nuevoDia =
@@ -190,7 +202,11 @@ export const ItemConversacion = () => {
                 </p>
 
                 {mensaje.media_url && mensaje.tipo === "image" && (
-                  <img className="message-media" src={mensaje.media_url} alt="Foto" />
+                  <img
+                    className="message-media"
+                    src={mensaje.media_url}
+                    alt="Foto"
+                  />
                 )}
                 {mensaje.media_url && mensaje.tipo === "video" && (
                   <video
@@ -200,7 +216,15 @@ export const ItemConversacion = () => {
                     preload="metadata"
                   />
                 )}
-
+                {mensaje.direccion === "entrante" &&
+                  !mensaje.media_url &&
+                  (mensaje.tipo === "image" || mensaje.tipo === "video") && (
+                    <p className="message-pending">
+                      {mensaje.error_detalle
+                        ? "⚠ No se pudo cargar el archivo"
+                        : "⏳ Cargando archivo…"}
+                    </p>
+                  )}
                 {mensaje.contenido && (
                   <p className="message-content">{mensaje.contenido}</p>
                 )}
@@ -230,7 +254,9 @@ export const ItemConversacion = () => {
                 <div style={{ width: `${progreso}%` }} />
               </div>
               <span>
-                {progreso < 100 ? `Subiendo ${progreso}%` : "Procesando y enviando…"}
+                {progreso < 100
+                  ? `Subiendo ${progreso}%`
+                  : "Procesando y enviando…"}
               </span>
             </div>
           ) : (
@@ -277,7 +303,9 @@ export const ItemConversacion = () => {
 
         <input
           type="text"
-          placeholder={adjunto ? "Agregá un texto (opcional)" : "Escribí un mensaje"}
+          placeholder={
+            adjunto ? "Agregá un texto (opcional)" : "Escribí un mensaje"
+          }
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           disabled={enviando}
@@ -289,9 +317,29 @@ export const ItemConversacion = () => {
           {enviando ? "Enviando…" : "Enviar"}
         </button>
 
-        <input ref={fotoRef} type="file" accept="image/*" capture="environment" hidden onChange={elegirArchivo} />
-        <input ref={videoRef} type="file" accept="video/*" capture="environment" hidden onChange={elegirArchivo} />
-        <input ref={galeriaRef} type="file" accept="image/*,video/*" hidden onChange={elegirArchivo} />
+        <input
+          ref={fotoRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          hidden
+          onChange={elegirArchivo}
+        />
+        <input
+          ref={videoRef}
+          type="file"
+          accept="video/*"
+          capture="environment"
+          hidden
+          onChange={elegirArchivo}
+        />
+        <input
+          ref={galeriaRef}
+          type="file"
+          accept="image/*,video/*"
+          hidden
+          onChange={elegirArchivo}
+        />
       </form>
     </section>
   );
