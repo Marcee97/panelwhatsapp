@@ -7,7 +7,7 @@ const NOMBRES = {
   empleado: "Vos",
   cliente: "Cliente",
 };
-
+const MOTIVO_TEXTO = { imagen: "una foto", video: "un video" };
 function formatearHora(fecha) {
   const d = new Date(fecha);
   if (!fecha || isNaN(d.getTime())) return "";
@@ -50,7 +50,7 @@ function textoDeError(err) {
 }
 
 export const ItemConversacion = () => {
-  const { conversaciones,setChatSeleccionado, chatSeleccionado, mensajes, enviarMensaje, enviarMedia } =
+  const { conversaciones,setChatSeleccionado,marcarAtendida, chatSeleccionado, mensajes, enviarMensaje, enviarMedia } =
     useContext(Contexto);
 
   const mensajesRef = useRef(null);
@@ -65,6 +65,9 @@ export const ItemConversacion = () => {
   const [progreso, setProgreso] = useState(0);
   const [enviando, setEnviando] = useState(false);
 
+  const conversacionActual = conversaciones.find(
+  (c) => c.conversacion_id === chatSeleccionado?.conversacion_id,
+);
   useEffect(() => {
     const contenedor = mensajesRef.current;
     if (contenedor) {
@@ -153,7 +156,20 @@ export const ItemConversacion = () => {
   </button>
   <h2>{chatSeleccionado?.numero}</h2>
       </header>
-
+{conversacionActual?.requiere_atencion && (
+  <div className="chat-alert">
+    <span>
+      ⚠ El cliente envió {MOTIVO_TEXTO[conversacionActual.motivo_atencion] ?? "un archivo"}.
+      La IA está pausada.
+    </span>
+    <button
+      type="button"
+      onClick={() => marcarAtendida(chatSeleccionado.conversacion_id)}
+    >
+      Marcar como atendido
+    </button>
+  </div>
+)}
       <div className="chat-messages" ref={mensajesRef}>
         {mensajes.map((mensaje, i) => {
           const nuevoDia =

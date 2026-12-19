@@ -37,3 +37,8 @@ export const enviarMediaConversacion = async (conversacionId, tipo, url, caption
 
     return respuesta.data;
 };
+
+export const marcarAtendidaConversacion = async (id) => {
+    const respuesta = await api.patch(`/messages/conversations/${id}/atendida`);
+    return respuesta.data;
+};

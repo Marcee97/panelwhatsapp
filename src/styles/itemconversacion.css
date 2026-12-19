@@ -484,3 +484,74 @@
         max-height: 90px;
     }
 }
+
+.conversation-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.conversation-info .conversation-number {
+    flex: none;
+}
+
+.conversation-reason {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #b45309;
+}
+
+.conversation-group {
+    margin: 0;
+    padding: 8px 16px;
+    background: #f0f2f5;
+    color: #667781;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.conversation-group-alert {
+    background: #fff4e5;
+    color: #b45309;
+}
+
+.conversation-item-alert {
+    background: #fffaf0;
+    border-left: 4px solid #f59e0b;
+}
+
+.conversation-item-alert:hover {
+    background: #fff3da;
+}
+
+.conversation-item-alert.conversation-item-active {
+    background: #fde9c4;
+}
+
+.chat-alert {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 8px 16px;
+    background: #fff4e5;
+    border-bottom: 1px solid #f5d9a8;
+    color: #92400e;
+    font-size: 0.85rem;
+}
+
+.chat-alert button {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 16px;
+    background: #f59e0b;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}

@@ -8,6 +8,8 @@ import {
   enviarMensajeConversacion,
   cambiarIAConversacion,
   enviarMediaConversacion,
+  marcarAtendidaConversacion
+
 } from "../services/conversationService.js";
 
 export const Contexto = createContext();
@@ -110,6 +112,23 @@ const enviarMedia = async (archivo, caption, onProgreso) => {
     )
   );
 };
+const marcarAtendida = async (conversacion_id) => {
+  // se actualiza al instante en pantalla
+  setConversaciones((prev) =>
+    prev.map((c) =>
+      c.conversacion_id === conversacion_id
+        ? { ...c, requiere_atencion: false, motivo_atencion: null }
+        : c
+    )
+  );
+
+  try {
+    await marcarAtendidaConversacion(conversacion_id);
+  } catch (error) {
+    console.error("Error al marcar como atendida:", error);
+    cargarConversaciones(); // si falló, se vuelve a pedir el estado real
+  }
+};
 const cambiarIA = async (conversacion_id, iaActiva) => {
   // se actualiza al instante en pantalla
   setConversaciones((prev) =>
@@ -145,6 +164,7 @@ console.log("conversaciones en contexto", conversaciones)
         enviarMensaje,
         cambiarIA,
         enviarMedia,
+        marcarAtendida,
       }}
     >
       {children}

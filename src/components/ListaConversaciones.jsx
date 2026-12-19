@@ -1,6 +1,11 @@
 import { useContext } from "react";
 import { Contexto } from "../context/Contexto.jsx";
 
+const MOTIVOS = {
+  imagen: "📷 Envió una foto",
+  video: "🎥 Envió un video",
+};
+
 export const ListaConversaciones = () => {
   const {
     conversaciones,
@@ -13,6 +18,56 @@ export const ListaConversaciones = () => {
   const seleccionarChat = (conversacion) => {
     setChatSeleccionado(conversacion);
     cargarMensajes(conversacion.conversacion_id);
+  };
+
+  const requierenAtencion = conversaciones.filter((c) => c.requiere_atencion);
+  const resto = conversaciones.filter((c) => !c.requiere_atencion);
+
+  const renderConversacion = (conversacion) => {
+    const activa =
+      chatSeleccionado?.conversacion_id === conversacion.conversacion_id;
+
+    return (
+      <div
+        key={conversacion.conversacion_id}
+        role="button"
+        tabIndex={0}
+        className={`conversation-item ${
+          activa ? "conversation-item-active" : ""
+        } ${conversacion.requiere_atencion ? "conversation-item-alert" : ""}`}
+        onClick={() => seleccionarChat(conversacion)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") seleccionarChat(conversacion);
+        }}
+      >
+        <span className="conversation-avatar">👤</span>
+
+        <span className="conversation-info">
+          <span className="conversation-number">{conversacion.numero}</span>
+          {conversacion.requiere_atencion && (
+            <span className="conversation-reason">
+              {MOTIVOS[conversacion.motivo_atencion] ?? "Requiere atención"}
+            </span>
+          )}
+        </span>
+
+        <label
+          className="ia-switch"
+          title={conversacion.ia_activa ? "IA activada" : "IA desactivada"}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <input
+            type="checkbox"
+            checked={!!conversacion.ia_activa}
+            onChange={(e) =>
+              cambiarIA(conversacion.conversacion_id, e.target.checked)
+            }
+          />
+          <span className="ia-switch-slider" />
+          <span className="ia-switch-label">IA</span>
+        </label>
+      </div>
+    );
   };
 
   return (
@@ -28,44 +83,20 @@ export const ListaConversaciones = () => {
           </p>
         )}
 
-        {conversaciones.map((conversacion) => {
-          const activa =
-            chatSeleccionado?.conversacion_id === conversacion.conversacion_id;
+        {requierenAtencion.length > 0 && (
+          <>
+            <h3 className="conversation-group conversation-group-alert">
+              ⚠ Requieren atención ({requierenAtencion.length})
+            </h3>
+            {requierenAtencion.map(renderConversacion)}
 
-          return (
-            <div
-              key={conversacion.conversacion_id}
-              role="button"
-              tabIndex={0}
-              className={`conversation-item ${
-                activa ? "conversation-item-active" : ""
-              }`}
-              onClick={() => seleccionarChat(conversacion)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") seleccionarChat(conversacion);
-              }}
-            >
-              <span className="conversation-avatar">👤</span>
-              <span className="conversation-number">{conversacion.numero}</span>
+            {resto.length > 0 && (
+              <h3 className="conversation-group">Otras conversaciones</h3>
+            )}
+          </>
+        )}
 
-              <label
-                className="ia-switch"
-                title={conversacion.ia_activa ? "IA activada" : "IA desactivada"}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <input
-                  type="checkbox"
-                  checked={!!conversacion.ia_activa}
-                  onChange={(e) =>
-                    cambiarIA(conversacion.conversacion_id, e.target.checked)
-                  }
-                />
-                <span className="ia-switch-slider" />
-                <span className="ia-switch-label">IA</span>
-              </label>
-            </div>
-          );
-        })}
+        {resto.map(renderConversacion)}
       </div>
     </aside>
   );
