@@ -1,111 +1,139 @@
 .conversation-list {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    width: 320px;
-    background: #ffffff;
-    border-right: 1px solid #d1d7db;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 320px;
+  background: #ffffff;
+  border-right: 1px solid #d1d7db;
 }
 
 .conversation-list-header {
-    padding: 14px 16px;
-    background: #f0f2f5;
-    border-bottom: 1px solid #d1d7db;
+  padding: 14px 16px;
+  background: #f0f2f5;
+  border-bottom: 1px solid #d1d7db;
 }
 
 .conversation-list-header h2 {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #111b21;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111b21;
 }
 
 .conversation-list-items {
-    flex: 1;
-    overflow-y: auto;
+  flex: 1;
+  overflow-y: auto;
 }
 
 .conversation-list-empty {
-    padding: 16px;
-    color: #667781;
-    font-size: 0.9rem;
+  padding: 16px;
+  color: #667781;
+  font-size: 0.9rem;
 }
 
 .conversation-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    padding: 12px 16px;
-    border: none;
-    border-bottom: 1px solid #f0f2f5;
-    background: transparent;
-    text-align: left;
-    cursor: pointer;
-    font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-bottom: 1px solid #f0f2f5;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
 }
 
 .conversation-item:hover {
-    background: #f5f6f6;
+  background: #f5f6f6;
 }
 
 .conversation-item-active,
 .conversation-item-active:hover {
-    background: #e9edef;
+  background: #e9edef;
 }
 
 .conversation-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: #dfe5e7;
-    font-size: 1.2rem;
-    flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #dfe5e7;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.conversation-header {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.conversation-number {
+  font-size: 0.95rem;
+  color: #111b21;
+}
+.conversation-ultimo-mensaje {
+  width: 160px;
+  height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #646464;
 }
 
-.conversation-number {
-    font-size: 0.95rem;
-    color: #111b21;
+.conversation-name {
+  font-size: 0.8rem;
+  color: #667781;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 .conversation-item {
-    min-width: 0;
+  min-width: 0;
 }
 
 .conversation-number {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .conversation-avatar,
 .ia-switch {
-    flex-shrink: 0;
+  flex-shrink: 0;
 }
 
 @media (max-width: 768px) {
-    .conversation-item {
-        gap: 10px;
-        padding: 12px;
-    }
+  .conversation-item {
+    gap: 10px;
+    padding: 12px;
+  }
 
-    .conversation-avatar {
-        width: 38px;
-        height: 38px;
-    }
+  .conversation-avatar {
+    width: 38px;
+    height: 38px;
+  }
 
-    .conversation-number {
-        font-size: 0.9rem;
-    }
+  .conversation-number {
+    font-size: 0.9rem;
+  }
+}
+.message-audio {
+  width: 100%;
+  max-width: 260px;
 }

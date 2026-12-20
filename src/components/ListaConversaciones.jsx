@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { Contexto } from "../context/Contexto.jsx";
-
+import "../styles/conversationList.css";
 const MOTIVOS = {
   imagen: "📷 Envió una foto",
   video: "🎥 Envió un video",
@@ -42,14 +42,21 @@ export const ListaConversaciones = () => {
       >
         <span className="conversation-avatar">👤</span>
 
-        <span className="conversation-info">
+
+        <div className="conversation-info">
+          <div className="conversation-header">
           <span className="conversation-number">{conversacion.numero}</span>
+          <span className="conversation-name">({conversacion.nombre})</span>
+          </div>
+
+          <span className="conversation-ultimo-mensaje">{conversacion.ultimo_mensaje}</span>
+        
           {conversacion.requiere_atencion && (
             <span className="conversation-reason">
               {MOTIVOS[conversacion.motivo_atencion] ?? "Requiere atención"}
             </span>
           )}
-        </span>
+        </div>
 
         <label
           className="ia-switch"

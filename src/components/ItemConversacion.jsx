@@ -7,7 +7,11 @@ const NOMBRES = {
   empleado: "Vos",
   cliente: "Cliente",
 };
-const MOTIVO_TEXTO = { imagen: "una foto", video: "un video" };
+const MOTIVO_TEXTO = {
+  imagen: "una foto",
+  video: "un video",
+  audio: "un audio",
+};
 function formatearHora(fecha) {
   const d = new Date(fecha);
   if (!fecha || isNaN(d.getTime())) return "";
@@ -71,7 +75,59 @@ export const ItemConversacion = () => {
   const [vistaPrevia, setVistaPrevia] = useState("");
   const [progreso, setProgreso] = useState(0);
   const [enviando, setEnviando] = useState(false);
+const [grabando, setGrabando] = useState(false);
+const [segundos, setSegundos] = useState(0);
+const grabadorRef = useRef(null);
+const trozosRef = useRef([]);
+const descartarRef = useRef(false);
 
+useEffect(() => {
+  if (!grabando) return;
+  setSegundos(0);
+  const t = setInterval(() => setSegundos((s) => s + 1), 1000);
+  return () => clearInterval(t);
+}, [grabando]);
+
+const empezarGrabacion = async () => {
+  try {
+    setError("");
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const grabador = new MediaRecorder(stream);
+    trozosRef.current = [];
+    descartarRef.current = false;
+
+    grabador.ondataavailable = (e) => {
+      if (e.data.size > 0) trozosRef.current.push(e.data);
+    };
+    grabador.onstop = async () => {
+      stream.getTracks().forEach((t) => t.stop());
+      if (descartarRef.current) return;
+
+      const blob = new Blob(trozosRef.current, { type: grabador.mimeType });
+      try {
+        setEnviando(true);
+        await enviarAudio(blob);
+      } catch (err) {
+        console.error("Error al enviar audio:", err);
+        setError(textoDeError(err));
+      } finally {
+        setEnviando(false);
+      }
+    };
+
+    grabador.start();
+    grabadorRef.current = grabador;
+    setGrabando(true);
+  } catch {
+    setError("No se pudo acceder al micrófono. Revisá el permiso del navegador.");
+  }
+};
+
+const terminarGrabacion = (descartar) => {
+  descartarRef.current = descartar;
+  grabadorRef.current?.stop();
+  setGrabando(false);
+};
   const conversacionActual = conversaciones.find(
     (c) => c.conversacion_id === chatSeleccionado?.conversacion_id,
   );
@@ -97,6 +153,7 @@ export const ItemConversacion = () => {
   useEffect(() => {
     setAdjunto(null);
     setError("");
+     if (grabadorRef.current?.state === "recording") terminarGrabacion(true);
   }, [chatSeleccionado?.conversacion_id]);
 
   const elegirArchivo = (e) => {
@@ -216,9 +273,17 @@ export const ItemConversacion = () => {
                     preload="metadata"
                   />
                 )}
+                {mensaje.media_url && mensaje.tipo === "audio" && (
+                  <audio
+                    className="message-audio"
+                    src={mensaje.media_url}
+                    controls
+                    preload="metadata"
+                  />
+                )}
                 {mensaje.direccion === "entrante" &&
                   !mensaje.media_url &&
-                  (mensaje.tipo === "image" || mensaje.tipo === "video") && (
+                  ["image", "video", "audio"].includes(mensaje.tipo) && (
                     <p className="message-pending">
                       {mensaje.error_detalle
                         ? "⚠ No se pudo cargar el archivo"
@@ -300,7 +365,18 @@ export const ItemConversacion = () => {
         >
           📎
         </button>
-
+{grabando ? (
+  <>
+    <button type="button" className="chat-attach" title="Descartar"
+      onClick={() => terminarGrabacion(true)}>🗑</button>
+    <span className="chat-rec">● {segundos}s</span>
+    <button type="button" className="chat-attach" title="Enviar audio"
+      onClick={() => terminarGrabacion(false)}>⏹</button>
+  </>
+) : (
+  <button type="button" className="chat-attach" title="Grabar audio"
+    disabled={enviando || !!adjunto} onClick={empezarGrabacion}>🎤</button>
+)}
         <input
           type="text"
           placeholder={

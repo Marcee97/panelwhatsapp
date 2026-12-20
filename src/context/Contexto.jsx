@@ -1,4 +1,5 @@
-import { subirArchivo } from "../services/CloudinaryService.js";
+import { subirArchivo, subirAudio } from "../services/CloudinaryService.js";
+
 import { io } from "socket.io-client";
 import { API_URL } from "../services/api.js";
 import { createContext, useState, useEffect, useRef } from "react";
@@ -13,8 +14,6 @@ import {
 } from "../services/conversationService.js";
 
 export const Contexto = createContext();
-
-
 
 export const ContextoProvider = ({ children }) => {
   const [conversaciones, setConversaciones] = useState([]);
@@ -92,7 +91,21 @@ const enviarMensaje = async (contenido) => {
     )
   );
 };
+const enviarAudio = async (blob) => {
+  if (!chatSeleccionado) return;
 
+  const id = chatSeleccionado.conversacion_id;
+  const url = await subirAudio(blob);
+
+  await enviarMediaConversacion(id, "audio", url, "");
+  await cargarMensajes(id);
+
+  setConversaciones((prev) =>
+    prev.map((c) =>
+      c.conversacion_id === id ? { ...c, ia_activa: false } : c
+    )
+  );
+};
 const enviarMedia = async (archivo, caption, onProgreso) => {
   if (!chatSeleccionado) return;
 
@@ -149,6 +162,7 @@ const cambiarIA = async (conversacion_id, iaActiva) => {
     );
   }
 };
+
 console.log("conversaciones en contexto", conversaciones)
   return (
     <Contexto.Provider
@@ -165,6 +179,7 @@ console.log("conversaciones en contexto", conversaciones)
         cambiarIA,
         enviarMedia,
         marcarAtendida,
+        enviarAudio,
       }}
     >
       {children}
