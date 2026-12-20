@@ -50,7 +50,7 @@ function textoDeError(err) {
 
   const detalle = err.response?.data?.error;
   if (typeof detalle === "string") return detalle;
-  return detalle?.message ?? "No se pudo enviar.";
+  return detalle?.message ?? err.message ?? "No se pudo enviar.";
 }
 
 export const ItemConversacion = () => {
@@ -62,6 +62,7 @@ export const ItemConversacion = () => {
     mensajes,
     enviarMensaje,
     enviarMedia,
+    enviarAudio,
   } = useContext(Contexto);
 
   const mensajesRef = useRef(null);
