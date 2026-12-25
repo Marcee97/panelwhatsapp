@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { Contexto } from "../context/Contexto.jsx";
 import "../styles/conversationList.css";
+import { Avatar } from "./Avatar.jsx";
 const MOTIVOS = {
   imagen: "📷 Envió una foto",
   video: "🎥 Envió un video",
@@ -40,7 +41,10 @@ export const ListaConversaciones = () => {
           if (e.key === "Enter") seleccionarChat(conversacion);
         }}
       >
-        <span className="conversation-avatar">👤</span>
+   
+
+        
+    <Avatar nombre={conversacion.nombre} numero={conversacion.numero} />
 
 
         <div className="conversation-info">

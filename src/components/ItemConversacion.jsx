@@ -1,7 +1,7 @@
 import { Fragment, useContext, useEffect, useRef, useState } from "react";
 import { Contexto } from "../context/Contexto.jsx";
 import "../styles/itemconversacion.css";
-
+import { Avatar } from "./Avatar.jsx";
 const NOMBRES = {
   ia: "IA",
   empleado: "Vos",
@@ -223,7 +223,9 @@ const terminarGrabacion = (descartar) => {
         >
           ←
         </button>
-        <h2>{chatSeleccionado?.numero}</h2>
+        <Avatar nombre={chatSeleccionado.nombre} numero={chatSeleccionado.numero} />
+<h2>{chatSeleccionado.nombre || chatSeleccionado.numero}</h2>
+<p className="chat-header__numero">{chatSeleccionado.numero}</p>
       </header>
       {conversacionActual?.requiere_atencion && (
         <div className="chat-alert">

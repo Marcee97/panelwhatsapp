@@ -57,8 +57,11 @@
   background: #e9edef;
 }
 .conversation-group{
-  color: #fdfdfd;
+  color: #ffffff;
   background-color: #242424;
+}
+.conversation-group-alert{
+  color: rgb(241, 99, 32);
 }
 .conversation-avatar {
   display: flex;

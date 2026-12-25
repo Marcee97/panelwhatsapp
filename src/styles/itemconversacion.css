@@ -36,6 +36,9 @@
     color: #ffffff;
 }
 
+.chat-header__numero{
+    color: #ffffff;
+}
 /* Lista de mensajes */
 .chat-messages {
     flex: 1;
@@ -196,7 +199,7 @@
     display: flex;
     gap: 8px;
     padding: 10px 16px;
-    background: #f0f2f5;
+    background: #464646;
 }
 
 .chat-input input {
@@ -502,7 +505,7 @@
 .conversation-reason {
     font-size: 0.75rem;
     font-weight: 600;
-    color: #b45309;
+    color: #f0e9e4;
 }
 
 .conversation-group {
@@ -517,13 +520,13 @@
 }
 
 .conversation-group-alert {
-    background: #fff4e5;
-    color: #b45309;
+    background: #eedec9;
+    color: #a87751;
 }
 
 .conversation-item-alert {
     background: #fffaf0;
-    border-left: 4px solid #f59e0b;
+    border-left: 4px solid #ca8308;
 }
 
 .conversation-item-alert:hover {
@@ -531,7 +534,7 @@
 }
 
 .conversation-item-alert.conversation-item-active {
-    background: #fde9c4;
+    background: #F97316;
 }
 
 .chat-alert {
@@ -552,8 +555,8 @@
     padding: 6px 12px;
     border: none;
     border-radius: 16px;
-    background: #f59e0b;
-    color: #fff;
+    background: #F97316;
+    color: #ffffff;
     font-weight: 600;
     cursor: pointer;
 }
