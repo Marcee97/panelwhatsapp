@@ -80,7 +80,7 @@ export const ListaConversaciones = () => {
   return (
     <aside className="conversation-list">
       <header className="conversation-list-header">
-        <h2>Conversaciones</h2>
+        <h2 className="conversation-list--title">Conversaciones</h2>
       </header>
 
       <div className="conversation-list-items">

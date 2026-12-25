@@ -366,7 +366,17 @@ const terminarGrabacion = (descartar) => {
         >
           📎
         </button>
-{grabando ? (
+
+        <input
+          type="text"
+          placeholder={
+            adjunto ? "Agregá un texto (opcional)" : "Escribí un mensaje"
+          }
+          value={texto}
+          onChange={(e) => setTexto(e.target.value)}
+          disabled={enviando}
+        />
+        {grabando ? (
   <>
     <button type="button" className="chat-attach" title="Descartar"
       onClick={() => terminarGrabacion(true)}>🗑</button>
@@ -378,15 +388,6 @@ const terminarGrabacion = (descartar) => {
   <button type="button" className="chat-attach" title="Grabar audio"
     disabled={enviando || !!adjunto} onClick={empezarGrabacion}>🎤</button>
 )}
-        <input
-          type="text"
-          placeholder={
-            adjunto ? "Agregá un texto (opcional)" : "Escribí un mensaje"
-          }
-          value={texto}
-          onChange={(e) => setTexto(e.target.value)}
-          disabled={enviando}
-        />
         <button
           type="submit"
           disabled={enviando || (!adjunto && !texto.trim())}
